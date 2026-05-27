@@ -1,0 +1,307 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    color: #333;
+    background: #ededed;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+/* ── Element Plus 主题覆盖 ── */
+:root {
+    --el-color-primary: #07c160;
+    --el-color-primary-light-3: #39d788;
+    --el-color-primary-light-5: #6be5a8;
+    --el-color-primary-light-7: #9df0c8;
+    --el-color-primary-light-8: #b9f5d8;
+    --el-color-primary-light-9: #d5fae8;
+    --el-color-primary-dark-2: #059a4c;
+    --el-border-radius-base: 6px;
+}
+
+/* ── 工作区布局 ── */
+.workspace {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fafafa;
+    min-width: 0;
+}
+
+.workspace-header {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    flex-shrink: 0;
+}
+
+.workspace-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.header-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.workspace-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* ── 按钮 ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: #07c160; color: #fff; }
+.btn-ghost { background: #f0f0f0; color: #555; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-xs { padding: 2px 8px; font-size: 11px; }
+
+/* ── 输入区 ── */
+.input-area {
+    padding: 12px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+.input-area .line-editor {
+    min-height: 180px;
+}
+
+/* ── 参数面板 ── */
+.param-panel {
+    padding: 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.param-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.param-label {
+    font-size: 13px;
+    color: #666;
+    min-width: 64px;
+    text-align: right;
+}
+.param-select,
+.param-input {
+    flex: 1;
+    padding: 7px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    background: #fff;
+}
+.param-select:focus,
+.param-input:focus {
+    border-color: #07c160;
+}
+.param-checks {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.param-check {
+    font-size: 13px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.param-num {
+    width: 72px;
+    padding: 6px 8px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+.param-num:focus { border-color: #07c160; }
+
+/* ── 操作栏 ── */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    flex-shrink: 0;
+}
+
+/* ── 输出区 ── */
+.output-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 12px 12px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.output-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.output-badge {
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.output-badge-ok { color: #07c160; }
+.output-badge-error { color: #e74c3c; }
+.output-content {
+    flex: 1;
+    margin: 0;
+    padding: 14px;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    color: #333;
+    background: #fafafa;
+}
+.output-error { color: #e74c3c; background: #fef5f5; }
+.copy-btn { margin-left: auto; }
+
+/* ── 空状态 ── */
+.empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bbb;
+    font-size: 13px;
+}
+.empty-hint { text-align: center; }
+.empty-hint p { margin: 4px 0; }
+
+/* ── 备忘区 ── */
+.cheatsheet-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 12px 12px 12px;
+    height: 100%;
+}
+.cheatsheet-area > * + * { margin-top: 16px; }
+.cheatsheet-area::-webkit-scrollbar { width: 4px; }
+.cheatsheet-area::-webkit-scrollbar-thumb { background: #d0d0d0; border-radius: 2px; }
+
+.cheatsheet-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.cheatsheet-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.cheatsheet-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.cheatsheet-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: background 0.12s;
+}
+.cheatsheet-item:hover { background: #f5f5f5; }
+.cheatsheet-cmd {
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    color: #07c160;
+    background: #f0fdf4;
+    padding: 2px 8px 2px 4px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 200px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    user-select: all;
+    transition: background 0.12s;
+}
+.cheatsheet-cmd:hover { background: #d9f7e3; }
+.cmd-copy-icon { opacity: 0.4; flex-shrink: 0; }
+.cheatsheet-cmd:hover .cmd-copy-icon { opacity: 0.8; }
+.cheatsheet-desc { font-size: 13px; color: #666; }
+
+/* ── Toast ── */
+.toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 24px;
+    border-radius: 8px;
+    z-index: 9999;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    animation: toastIn 0.25s ease-out, toastOut 0.25s 1.2s ease-in forwards;
+    pointer-events: none;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes toastOut {
+    to { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
